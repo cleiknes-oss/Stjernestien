@@ -188,3 +188,7 @@ svg.fig .gl{stroke:light-dark(#d7e3ee,#33475e);stroke-width:1}svg.fig .axl{strok
 textarea.write{min-height:180px;font:18px/1.5 Nunito,system-ui,sans-serif;border:3px solid var(--enc);border-radius:16px;padding:12px}
 ul.tips{margin:4px 0 0;padding-left:20px}
 details.txtd{border-top:1px solid var(--line);padding:8px 0}details.txtd summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px}
+.node.done .disc{background:var(--ok)!important;border-color:#d8f5dd}.node.done .lab{background:var(--ok-bg);color:var(--ok)}.node.done .lab small{color:var(--ok);font-weight:800}
+.okbadge{position:absolute;right:-6px;top:-6px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ok);display:grid;place-items:center;font:900 18px Nunito,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.nav button.hot{background:var(--coral);color:#fff;border-radius:16px;margin:6px 4px;min-height:52px;animation:pulse 1.4s ease-in-out infinite;font-size:13px}.nav button.hot svg{color:#fff}
+.morecard{margin:0 16px 12px;padding:14px;border-radius:var(--rad);background:var(--card);border:3px solid var(--coral);box-shadow:var(--shadow)}

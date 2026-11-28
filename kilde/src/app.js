@@ -412,7 +412,7 @@ function finishRound() {
   <div class="card" style="text-align:left"><div class="tbar"><span>I dag</span><span class="t"><i style="width:${Math.min(100, Math.round(d.s / 60 / g * 100))}%"></i></span><b>${mt} / ${g} min</b></div><div class="small muted" style="margin-top:6px">${d.g ? "Dagens mål er nådd!" : `${g - mt} min igjen til dagens mål.`} Tiden ga deg ${r.tXp} XP i denne økta.</div></div>
   <p class="pill" style="justify-content:center;width:100%">${IC.gem} +${gems} diamanter${r.best >= 5 ? ` &nbsp;·&nbsp; beste rekke: ${r.best}` : ""}</p>
   ${lv1.n > lv0 ? `<div class="card"><b class="disp" style="font-size:20px">Nytt nivå: ${lv1.n} – ${esc(lv1.name)}</b></div>` : ""}
-  </div><div class="wrap"><button class="btn wide" data-act="${allDone ? "chest" : "home"}">${allDone ? "Åpne dagens kiste" : "Fortsett"}</button></div>`;
+  </div><div class="wrap">${allDone ? `<button class="btn wide" data-act="chest">Åpne dagens kiste</button>` : pathDone() ? (() => { const rc = recommend(); return `<button class="btn wide" data-act="practice" data-arg="${rc.id}">Øv videre: ${esc(rc.name)}</button><button class="btn ghost wide" style="margin-top:10px" data-act="tab" data-arg="practice">Velg en annen øving</button>`; })() : `<button class="btn wide" data-act="home">Fortsett</button>`}</div>`;
   beep(SND.win); confetti(); RUN = null;
 }
 function bumpStreak() {
@@ -470,13 +470,13 @@ function openChest() {
   if (S.plan.chest) return goHome();
   S.plan.chest = true; S.stats.daysFull++; const g = R(20, 40); S.gems += g; const { s, dup } = giveSticker(); save(); checkBadges();
   beep(SND.win); confetti();
-  app.innerHTML = `<div class="hero"><div style="width:150px;margin:0 auto">${IC.chest(true)}</div><p class="pill" style="justify-content:center;width:100%;font-size:22px">${IC.gem} +${g} diamanter</p><div class="reveal">${stickerHtml(s, 1)}</div><h2>${esc(s.n)}</h2><p class="muted">${RAR[s.r]} klistremerke${dup ? " · du hadde det fra før, så du får 5 ekstra diamanter" : " · nytt i albumet!"}</p></div><div class="wrap"><button class="btn wide" data-act="home">Til stien</button></div>`;
+  app.innerHTML = `<div class="hero"><div style="width:150px;margin:0 auto">${IC.chest(true)}</div><p class="pill" style="justify-content:center;width:100%;font-size:22px">${IC.gem} +${g} diamanter</p><div class="reveal">${stickerHtml(s, 1)}</div><h2>${esc(s.n)}</h2><p class="muted">${RAR[s.r]} klistremerke${dup ? " · du hadde det fra før, så du får 5 ekstra diamanter" : " · nytt i albumet!"}</p></div><div class="wrap"><button class="btn wide" data-act="tab" data-arg="practice">Øv videre</button><button class="btn ghost wide" style="margin-top:10px" data-act="home">Til stien</button></div>`;
 }
 
 function openWeekChest() {
   const wid = monday(); if (S.wk[wid] !== 0) return goHome();
   S.wk[wid] = 1; S.stats.weeks++; S.gems += 50; const a = giveSticker(), b = giveSticker(); save(); checkBadges(); beep(SND.win); confetti();
-  app.innerHTML = `<div class="hero"><h1>Ukeskista!</h1><p class="muted">Du nådde ukemålet på ${S.set.goal * 5} minutter.</p><div style="width:150px;margin:0 auto">${IC.chest(true)}</div><p class="pill" style="justify-content:center;width:100%;font-size:22px">${IC.gem} +50 diamanter</p><div class="grid2" style="max-width:300px;margin:0 auto">${stickerHtml(a.s, 1)}${stickerHtml(b.s, 1)}</div></div><div class="wrap"><button class="btn wide" data-act="home">Til stien</button></div>`;
+  app.innerHTML = `<div class="hero"><h1>Ukeskista!</h1><p class="muted">Du nådde ukemålet på ${S.set.goal * 5} minutter.</p><div style="width:150px;margin:0 auto">${IC.chest(true)}</div><p class="pill" style="justify-content:center;width:100%;font-size:22px">${IC.gem} +50 diamanter</p><div class="grid2" style="max-width:300px;margin:0 auto">${stickerHtml(a.s, 1)}${stickerHtml(b.s, 1)}</div></div><div class="wrap"><button class="btn wide" data-act="tab" data-arg="practice">Øv videre</button><button class="btn ghost wide" style="margin-top:10px" data-act="home">Til stien</button></div>`;
 }
 
 // ================= TIDTAKING =================
@@ -489,7 +489,7 @@ function tick() {
   const d = day(); d.s = Math.floor(d.s || 0) + 1; RUN.secs++;
   const m = Math.floor(d.s / 60);
   if (m > (d.m || 0)) { d.m = m; S.xp += 5; RUN.tXp += 5; if (m % 5 === 0) { S.gems += 3; toast(`${m} minutter i dag! +3 diamanter`); beep(SND.pop); } }
-  if (!d.g && d.s >= S.set.goal * 60) { d.g = 1; const msg = bumpStreak(); toast(`Dagens mål er nådd! ${msg}`); beep(SND.win); checkBadges(); }
+  if (!d.g && d.s >= S.set.goal * 60) { d.g = 1; const msg = bumpStreak(); toast(`Dagens mål er nådd! ${msg} Fortsett gjerne!`); beep(SND.win); checkBadges(); }
   const wid = monday(); if (!(wid in S.wk) && weekSecs(wid) >= S.set.goal * 5 * 60) { S.wk[wid] = 0; toast("Ukemålet er nådd! Ukeskista venter på stien."); }
   if (el) el.innerHTML = `${IC.clock} ${fmtMS(d.s)}`;
   if (d.s % 10 === 0) save();
@@ -504,7 +504,18 @@ function topbar() {
   return `<div class="top"><button class="ava" data-act="tab" data-arg="album" aria-label="Profilbilde">${S.ava}</button><div class="who"><b>${esc(S.name || "Hei!")}</b><div class="small muted">Nivå ${L.n}</div><div class="lvbar"><i style="width:${Math.round(L.p * 100)}%"></i></div></div>
   <span class="pill" title="Tid i dag">${IC.clock}${todayMin()}m</span><span class="pill ${doneToday() ? "" : "cold"}" title="Streak">${IC.flame}${st}</span><span class="pill" title="Diamanter">${IC.gem}${S.gems}</span><button class="iconbtn" data-act="parent" aria-label="Foreldreside">${IC.gear}</button></div>`;
 }
-function nav() { const t = [["home", "Sti", IC.path], ["practice", "Øv", IC.dumb], ["album", "Album", IC.album], ["badges", "Merker", IC.medal]]; return `<nav class="nav">${t.map(([id, n, ic]) => `<button class="${TAB === id ? "on" : ""}" data-act="tab" data-arg="${id}">${ic}${n}</button>`).join("")}</nav>`; }
+const pathDone = () => S.plan && S.plan.done.every(Boolean);
+function recommend() {
+  const cand = Object.keys(MATH_SKILLS).filter(unlocked).map(k => ["p_m_" + k, MATH_SKILLS[k], S.skills[k]])
+    .concat(Object.entries(NO_RULES).map(([k, r]) => ["p_n_" + k, "Norsk: " + r.name, S.skills["n_" + k]]))
+    .concat(Object.entries(GRAM_RULES).map(([k, r]) => ["p_g_" + k, "Engelsk: " + r.name, S.skills["g_" + k]]))
+    .concat(Object.entries(EN_RULES).map(([k, r]) => ["p_e_" + k, "Engelsk: " + r.name, S.skills["e_" + k]]));
+  const tried = cand.filter(c => c[2] && c[2].h.length >= 3).sort((a, b) => acc(a[2]) - acc(b[2]));
+  const fresh = shuffle(cand.filter(c => !c[2] || !c[2].a));
+  const c = tried.length && acc(tried[0][2]) < 0.85 ? tried[0] : fresh[0] || pick(cand);
+  return { id: c[0], name: c[1] };
+}
+function nav() { const t = [["home", "Sti", IC.path], ["practice", "Øv", IC.dumb], ["album", "Album", IC.album], ["badges", "Merker", IC.medal]]; return `<nav class="nav">${t.map(([id, n, ic]) => `<button class="${TAB === id ? "on" : ""} ${id === "practice" && pathDone() && TAB !== "practice" ? "hot" : ""}" data-act="tab" data-arg="${id}">${ic}${id === "practice" && pathDone() && TAB !== "practice" ? "Øv mer!" : n}</button>`).join("")}</nav>`; }
 function frame(inner) { app.innerHTML = topbar() + `<div class="screen">${inner}</div>` + nav(); window.scrollTo(0, 0); }
 function goHome() { TAB = "home"; render(); }
 
@@ -518,16 +529,18 @@ function homeScreen() {
   <g fill="var(--hill3)" opacity=".8"><path d="M40 190l12-30 12 30z"/><path d="M318 168l10-26 10 26z"/><path d="M330 300l12-30 12 30z"/><path d="M14 320l10-26 10 26z"/></g>
   <path d="${catmull(pts)}" fill="none" stroke="var(--path)" stroke-width="30" stroke-linecap="round"/><path d="${catmull(pts)}" fill="none" stroke="var(--dash)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>`;
   const nodes = steps.map((s, i) => { const st = done[i] ? "done" : i === cur ? "cur" : "lock"; const ic = done[i] ? IC.star : s.subj === "math" ? IC.math : s.subj === "no" ? IC.no : IC.en;
-    return `<button class="node ${s.subj} ${st}" style="left:${P[i][0]}%;top:${P[i][1]}%" data-act="plan" data-arg="${i}" aria-label="${esc(s.t)}${done[i] ? ", fullført" : ""}"><span class="disc">${ic}</span><span class="lab">${esc(s.t)}<small>${esc(s.s)}</small></span></button>`; }).join("");
+    return `<button class="node ${s.subj} ${st}" style="left:${P[i][0]}%;top:${P[i][1]}%" data-act="plan" data-arg="${i}" aria-label="${esc(s.t)}${done[i] ? ", fullført" : ""}"><span class="disc">${ic}${done[i] ? `<span class="okbadge">✓</span>` : ""}</span><span class="lab">${esc(s.t)}<small>${done[i] ? "Ferdig i dag ✓" : esc(s.s)}</small></span></button>`; }).join("");
   const all = done.every(Boolean), D = day(), g = S.set.goal, mt = Math.floor(D.s / 60), wsec = weekSecs(), wg = g * 5;
   const chest = `<button class="node chest ${D.g && !S.plan.chest ? "cur" : D.g ? "done" : "lock"}" style="left:${P[5][0]}%;top:${P[5][1]}%" data-act="chestnode" aria-label="Dagens kiste"><span class="disc">${IC.chest(S.plan.chest)}</span><span class="lab">${S.plan.chest ? "Åpnet!" : D.g ? "Åpne kista!" : `Kiste ved ${g} min`}</span></button>`;
-  const msg = D.g ? (S.plan.chest ? "Dagens mål er nådd og kista er åpnet. Bra jobba!" : "Dagens mål er nådd! Åpne kista på toppen av stien.") : all ? `Stien er ferdig! Øv litt til under Øv for å nå dagens mål.` : `Jobb ${g - mt} min til for å holde streaken og åpne dagens kiste.`;
+  const msg = D.g ? (S.plan.chest ? "Dagens mål er nådd! Hvert ekstra minutt gir XP og diamanter, og hjelper deg mot ukemålet." : "Dagens mål er nådd! Åpne kista på toppen av stien.") : all ? `Stien er ferdig! Øv videre for å nå dagens mål: ${g - mt} min igjen.` : `Jobb ${g - mt} min til for å holde streaken og åpne dagens kiste.`;
+  const rec = all ? recommend() : null;
+  const more = all ? `<div class="morecard"><div><b class="disp" style="font-size:20px">Alle stjernene er tent!</b><div class="small">Fortsett å samle XP og diamanter. Forslag til neste økt: <b>${esc(rec.name)}</b></div></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn" style="flex:1" data-act="practice" data-arg="${rec.id}">Øv videre</button><button class="btn ghost" data-act="tab" data-arg="practice">Velg selv</button></div></div>` : "";
   const tbars = `<div class="tbar"><span>I dag</span><span class="t"><i style="width:${Math.min(100, Math.round(D.s / 60 / g * 100))}%"></i></span><b>${mt} / ${g} min</b></div><div class="tbar"><span>Denne uka</span><span class="t"><i style="width:${Math.min(100, Math.round(wsec / 60 / wg * 100))}%;background:var(--enc)"></i></span><b>${Math.floor(wsec / 60)} / ${wg} min</b></div>`;
   const wkChest = S.wk[monday()] === 0 ? `<button class="daymsg" style="width:calc(100% - 32px);border:3px solid var(--star)" data-act="weekchest"><span style="width:56px;flex:none">${IC.chest(false)}</span><span style="text-align:left"><b class="disp">Ukeskista er klar!</b><br><span class="small">Du nådde ukemålet. Trykk for å åpne.</span></span></button>` : "";
   // ukevisning
   const t = today(), dow = (new Date().getDay() + 6) % 7, mon = addDays(t, -dow);
   const wk = ["M", "T", "O", "T", "F", "L", "S"].map((n, i) => { const ds = addDays(mon, i), dd = S.days[ds], mm = dd ? (dd.s || 0) / 60 : 0; return `<div class="${mm >= g ? "full" : mm >= g / 2 ? "half" : ""} ${ds === t ? "today" : ""}">${n}<span>${mm >= g ? IC.starY : ""}</span></div>`; }).join("");
-  frame(`${wkChest}<div class="daymsg"><div style="flex:1"><b class="disp">${D.g ? "Bra jobba!" : "Dagens mål"}</b><div class="small">${msg}</div>${tbars}</div></div><div class="scene">${land}${nodes}${chest}</div><div class="daymsg"><div style="flex:1"><b class="disp">Uka di</b><div class="small muted">Stjerne = dagens mål nådd</div><div class="week">${wk}</div></div></div>
+  frame(`${wkChest}${more}<div class="daymsg"><div style="flex:1"><b class="disp">${D.g ? "Dagens mål nådd" : "Dagens mål"}</b><div class="small">${msg}</div>${tbars}</div></div><div class="scene">${land}${nodes}${chest}</div><div class="daymsg"><div style="flex:1"><b class="disp">Uka di</b><div class="small muted">Stjerne = dagens mål nådd</div><div class="week">${wk}</div></div></div>
   ${S.streak.shields ? `<p class="small muted center">${IC.shield} ${S.streak.shields} streakskjold beskytter streaken hvis du glemmer en dag.</p>` : ""}${!storageOK ? `<p class="small center" style="color:var(--bad)">Fremgangen lagres ikke i denne nettleseren.</p>` : ""}`);
 }
 function practiceScreen() {
@@ -645,8 +658,8 @@ const dec64 = s => JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 let quitArmed = false;
 const ACT = {
   tab: a => { TAB = a; render(); }, home: () => goHome(),
-  plan: a => { ensurePlan(); const i = +a, st = planSteps()[i]; if (S.plan.done[i]) { toast("Denne stjernen er allerede tent i dag. Øv mer under Øv!"); return; } beep(SND.pop); startRound(st.id, i, st.t); },
-  chestnode: () => { if (day().g && !S.plan.chest) showChest(); else if (S.plan.chest) toast("Kista er åpnet. Ny kiste i morgen!"); else toast(`Jobb ${S.set.goal} minutter i dag for å åpne kista.`); },
+  plan: a => { ensurePlan(); const i = +a, st = planSteps()[i]; if (S.plan.done[i]) { toast("Ferdig for i dag! Velg noe under «Øv» for å fortsette."); return; } beep(SND.pop); startRound(st.id, i, st.t); },
+  chestnode: () => { if (day().g && !S.plan.chest) showChest(); else if (S.plan.chest) toast("Kista er åpnet! Øv videre for å nå ukemålet."); else toast(`Jobb ${S.set.goal} minutter i dag for å åpne kista.`); },
   weekchest: () => openWeekChest(),
   chest: () => showChest(), openchest: () => openChest(),
   practice: a => { const names = { p_vocab: "Gloser", p_spell: "Staving", p_read: "Lesing", p_read2: "Lesing", p_sent: "Setninger", p_fix: "Rett opp feil", p_nread: "Norsk: lesing", p_nwrite: "Norsk: skriv en tekst", p_ewrite: "Engelsk: skriv en tekst", p_listen: "Engelsk: lytting" }; const t = names[a] || (a.startsWith("p_g_") ? "Grammatikk: " + GRAM_RULES[a.slice(4)].name : a.startsWith("p_n_") ? "Norsk: " + NO_RULES[a.slice(4)].name : a.startsWith("p_e_") ? "Engelsk: " + EN_RULES[a.slice(4)].name : MATH_SKILLS[a.slice(4)]); beep(SND.pop); startRound(a, null, t); },
