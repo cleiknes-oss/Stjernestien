@@ -241,6 +241,6 @@ WP[3].push(
   () => { const a = pick([2.5, 3.5, 1.5]), b = pick([1.25, 0.75, 2.25]); return { p: `Nora løp ${nf(a)} km på mandag og ${nf(b)} km på onsdag. Hvor mange kilometer løp hun til sammen?`, a: a + b, u: "km", ex: `Komma under komma: ${nf(a)} + ${nf(b)} = ${nf(a + b)} km.` }; }
 );
 
-Object.assign(MATH_SKILLS, { pct: "Prosent", neg: "Negative tall", order: "Regnerekkefølge", eq: "Likninger", ineq: "Ulikheter", stat: "Statistikk", chart: "Diagrammer", eco: "Overslag og økonomi", circle: "Sirkel", vol: "Volum", fig: "Figurer", sym: "Symmetri", trans: "Flytte og speile", distr: "Dele opp", prog: "Programmering" });
+Object.assign(MATH_SKILLS, { pct: "Prosent", neg: "Negative tall", order: "Regnerekkefølge", eq: "Likninger", ineq: "Ulikheter", stat: "Statistikk", chart: "Diagrammer", eco: "Overslag og økonomi", circle: "Sirkel", vol: "Volum", fig: "Figurer", sym: "Symmetri", trans: "Flytte og speile", prog: "Programmering" });
 // Når en ferdighet tas inn i dagens sti: 6. trinn med en gang, 7. trinn gradvis (eller tidligere ved god mestring)
-const SKILL_START = { fig: "2026-01-01", sym: "2026-01-01", trans: "2026-01-01", circle: "2026-01-01", vol: "2026-01-01", distr: "2026-01-01", prog: "2026-01-01", pct: "2027-01-15", chart: "2027-03-01", stat: "2027-03-01", neg: "2027-05-01", order: "2027-05-01", eco: "2027-08-15", eq: "2027-08-15", ineq: "2027-10-01" };
+const SKILL_START = { fig: "2026-01-01", sym: "2026-01-01", trans: "2026-01-01", circle: "2026-01-01", vol: "2026-01-01", prog: "2026-01-01", pct: "2027-01-15", chart: "2027-03-01", stat: "2027-03-01", neg: "2027-05-01", order: "2027-05-01", eco: "2027-08-15", eq: "2027-08-15", ineq: "2027-10-01" };

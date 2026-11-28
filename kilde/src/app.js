@@ -46,8 +46,8 @@ const AVAS = ["🦊", "🐼", "🐱", "🐶", "🐰", "🐸", "🐨", "🐯", "�
 const LVL_NAMES = ["Nybegynner", "Lærling", "Oppdager", "Stifinner", "Tenker", "Utforsker", "Ekspert", "Mester", "Stormester", "Legende"];
 const SUBJ = { math: ["Matte", "tag"], en: ["Engelsk", "tag en"], no: ["Norsk", "tag no"] };
 const BASIC = ["add", "sub", "mul", "div"];
-const THEME_POOL = ["word", "frac", "dec", "meas", "geo", "time", "fig", "sym", "trans", "circle", "vol", "distr", "prog", "pct", "chart", "stat", "neg", "order", "eco", "eq", "ineq"];
-const PAPER = ["word", "pct", "eco", "vol", "distr"];
+const THEME_POOL = ["word", "frac", "dec", "meas", "geo", "time", "fig", "sym", "trans", "circle", "vol", "prog", "pct", "chart", "stat", "neg", "order", "eco", "eq", "ineq"];
+const PAPER = ["word", "pct", "eco", "vol"];
 const INIT_LVL = { add: 3, sub: 3, mul: 2, div: 2, word: 1, frac: 1, dec: 1, meas: 1, geo: 1, time: 1 };
 const INTERVAL = [0, 1, 2, 4, 7, 14, 30];
 
@@ -243,8 +243,8 @@ function weightedSkills(list, n) { const w = list.map(x => { const a = acc(S.ski
 let RUN = null;
 function buildRound(id) {
   const dn = dayNum(today());
-  if (id === "calc") { const ext = ["dec", "pct", "neg", "order", "distr"].filter(unlocked); return shuffle(weightedSkills(BASIC, ext.length ? 6 : 10).concat(ext.length ? weightedSkills(ext, 4) : []).map(mq)); }
-  if (id === "theme") { ensurePlan(); const th = S.plan.theme && S.plan.theme.length ? S.plan.theme : pickTheme(); return shuffle(th.flatMap(k => Array.from({ length: th.length > 1 ? 4 : 8 }, () => mq(k)))); }
+  if (id === "calc") { const ext = ["dec", "pct", "neg", "order"].filter(unlocked); return shuffle(weightedSkills(BASIC, ext.length ? 6 : 10).concat(ext.length ? weightedSkills(ext, 4) : []).map(mq)); }
+  if (id === "theme") { ensurePlan(); const th0 = (S.plan.theme || []).filter(k => MATH_SKILLS[k]); const th = th0.length ? th0 : pickTheme(); return shuffle(th.flatMap(k => Array.from({ length: th.length > 1 ? 4 : 8 }, () => mq(k)))); }
   if (id === "no0") return pickNorsk(8, ["ogaa", "dobb", "kj", "stum", "saer", "verb", "subst", "adj", "tegn"]).concat(dn % 4 === 1 ? [wq("no")] : []);
   if (id === "no1") return pickNorsk(8, ["ordkl", "setn", "nyn", "nabo", "verb", "subst", "sam"]).concat(dn % 4 === 1 ? [wq("no")] : []);
   if (id === "no2") return noReadBlock().concat(pickNorsk(4, ["virk", "sjanger", "kilde", "etikk"])).concat(dn % 4 === 1 ? [wq("no")] : []);

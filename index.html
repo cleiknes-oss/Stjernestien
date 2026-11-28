@@ -938,9 +938,9 @@ WP[3].push(
   () => { const a = pick([2.5, 3.5, 1.5]), b = pick([1.25, 0.75, 2.25]); return { p: `Nora løp ${nf(a)} km på mandag og ${nf(b)} km på onsdag. Hvor mange kilometer løp hun til sammen?`, a: a + b, u: "km", ex: `Komma under komma: ${nf(a)} + ${nf(b)} = ${nf(a + b)} km.` }; }
 );
 
-Object.assign(MATH_SKILLS, { pct: "Prosent", neg: "Negative tall", order: "Regnerekkefølge", eq: "Likninger", ineq: "Ulikheter", stat: "Statistikk", chart: "Diagrammer", eco: "Overslag og økonomi", circle: "Sirkel", vol: "Volum", fig: "Figurer", sym: "Symmetri", trans: "Flytte og speile", distr: "Dele opp", prog: "Programmering" });
+Object.assign(MATH_SKILLS, { pct: "Prosent", neg: "Negative tall", order: "Regnerekkefølge", eq: "Likninger", ineq: "Ulikheter", stat: "Statistikk", chart: "Diagrammer", eco: "Overslag og økonomi", circle: "Sirkel", vol: "Volum", fig: "Figurer", sym: "Symmetri", trans: "Flytte og speile", prog: "Programmering" });
 // Når en ferdighet tas inn i dagens sti: 6. trinn med en gang, 7. trinn gradvis (eller tidligere ved god mestring)
-const SKILL_START = { fig: "2026-01-01", sym: "2026-01-01", trans: "2026-01-01", circle: "2026-01-01", vol: "2026-01-01", distr: "2026-01-01", prog: "2026-01-01", pct: "2027-01-15", chart: "2027-03-01", stat: "2027-03-01", neg: "2027-05-01", order: "2027-05-01", eco: "2027-08-15", eq: "2027-08-15", ineq: "2027-10-01" };
+const SKILL_START = { fig: "2026-01-01", sym: "2026-01-01", trans: "2026-01-01", circle: "2026-01-01", vol: "2026-01-01", prog: "2026-01-01", pct: "2027-01-15", chart: "2027-03-01", stat: "2027-03-01", neg: "2027-05-01", order: "2027-05-01", eco: "2027-08-15", eq: "2027-08-15", ineq: "2027-10-01" };
 
 {
 // ================= GRUNNLAG =================
@@ -990,8 +990,8 @@ const AVAS = ["🦊", "🐼", "🐱", "🐶", "🐰", "🐸", "🐨", "🐯", "�
 const LVL_NAMES = ["Nybegynner", "Lærling", "Oppdager", "Stifinner", "Tenker", "Utforsker", "Ekspert", "Mester", "Stormester", "Legende"];
 const SUBJ = { math: ["Matte", "tag"], en: ["Engelsk", "tag en"], no: ["Norsk", "tag no"] };
 const BASIC = ["add", "sub", "mul", "div"];
-const THEME_POOL = ["word", "frac", "dec", "meas", "geo", "time", "fig", "sym", "trans", "circle", "vol", "distr", "prog", "pct", "chart", "stat", "neg", "order", "eco", "eq", "ineq"];
-const PAPER = ["word", "pct", "eco", "vol", "distr"];
+const THEME_POOL = ["word", "frac", "dec", "meas", "geo", "time", "fig", "sym", "trans", "circle", "vol", "prog", "pct", "chart", "stat", "neg", "order", "eco", "eq", "ineq"];
+const PAPER = ["word", "pct", "eco", "vol"];
 const INIT_LVL = { add: 3, sub: 3, mul: 2, div: 2, word: 1, frac: 1, dec: 1, meas: 1, geo: 1, time: 1 };
 const INTERVAL = [0, 1, 2, 4, 7, 14, 30];
 
@@ -1187,8 +1187,8 @@ function weightedSkills(list, n) { const w = list.map(x => { const a = acc(S.ski
 let RUN = null;
 function buildRound(id) {
   const dn = dayNum(today());
-  if (id === "calc") { const ext = ["dec", "pct", "neg", "order", "distr"].filter(unlocked); return shuffle(weightedSkills(BASIC, ext.length ? 6 : 10).concat(ext.length ? weightedSkills(ext, 4) : []).map(mq)); }
-  if (id === "theme") { ensurePlan(); const th = S.plan.theme && S.plan.theme.length ? S.plan.theme : pickTheme(); return shuffle(th.flatMap(k => Array.from({ length: th.length > 1 ? 4 : 8 }, () => mq(k)))); }
+  if (id === "calc") { const ext = ["dec", "pct", "neg", "order"].filter(unlocked); return shuffle(weightedSkills(BASIC, ext.length ? 6 : 10).concat(ext.length ? weightedSkills(ext, 4) : []).map(mq)); }
+  if (id === "theme") { ensurePlan(); const th0 = (S.plan.theme || []).filter(k => MATH_SKILLS[k]); const th = th0.length ? th0 : pickTheme(); return shuffle(th.flatMap(k => Array.from({ length: th.length > 1 ? 4 : 8 }, () => mq(k)))); }
   if (id === "no0") return pickNorsk(8, ["ogaa", "dobb", "kj", "stum", "saer", "verb", "subst", "adj", "tegn"]).concat(dn % 4 === 1 ? [wq("no")] : []);
   if (id === "no1") return pickNorsk(8, ["ordkl", "setn", "nyn", "nabo", "verb", "subst", "sam"]).concat(dn % 4 === 1 ? [wq("no")] : []);
   if (id === "no2") return noReadBlock().concat(pickNorsk(4, ["virk", "sjanger", "kilde", "etikk"])).concat(dn % 4 === 1 ? [wq("no")] : []);
